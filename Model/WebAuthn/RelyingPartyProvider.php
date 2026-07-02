@@ -27,7 +27,18 @@ class RelyingPartyProvider
      */
     public function getRpId(): string
     {
-        return $this->config->getRpId() ?? $this->getHost();
+        $host = $this->getHost();
+        $rpId = $this->config->getRpId();
+        if ($rpId === null) {
+            return $host;
+        }
+
+        $rpId = strtolower($rpId);
+        if (!$this->isRpIdAllowedForHost($rpId, $host)) {
+            throw new LocalizedException(__('The configured relying party ID does not match the admin URL host.'));
+        }
+
+        return $rpId;
     }
 
     public function getRpName(): string
@@ -79,25 +90,20 @@ class RelyingPartyProvider
     {
         $requestParts = $this->normalizeUrlParts(parse_url($this->request->getDistroBaseUrl()));
         $configuredParts = $this->getConfiguredBaseUrlParts();
-        $parts = $requestParts ?? $configuredParts;
 
-        if ($parts === null) {
+        if ($configuredParts === null && $requestParts === null) {
             throw new LocalizedException(__('Could not determine admin URL host.'));
         }
 
-        if ($requestParts !== null
-            && $configuredParts !== null
-            && ($requestParts['scheme'] ?? null) !== 'https'
-            && ($configuredParts['scheme'] ?? null) === 'https'
-            && $requestParts['host'] === $configuredParts['host']
-        ) {
-            $parts['scheme'] = 'https';
-            if (!isset($parts['port']) && isset($configuredParts['port'])) {
-                $parts['port'] = $configuredParts['port'];
-            }
+        if ($configuredParts === null) {
+            return $requestParts;
         }
 
-        return $parts;
+        if ($requestParts !== null && $requestParts['host'] !== $configuredParts['host']) {
+            throw new LocalizedException(__('The current admin URL host does not match the configured admin URL host.'));
+        }
+
+        return $configuredParts;
     }
 
     /**
@@ -127,5 +133,30 @@ class RelyingPartyProvider
     private function isDefaultPort(string $scheme, int $port): bool
     {
         return ($scheme === 'https' && $port === 443) || ($scheme === 'http' && $port === 80);
+    }
+
+    private function isRpIdAllowedForHost(string $rpId, string $host): bool
+    {
+        if (!$this->isValidDomainName($rpId)) {
+            return false;
+        }
+
+        if ($rpId === $host) {
+            return true;
+        }
+
+        if ($rpId === 'localhost') {
+            return false;
+        }
+
+        return str_ends_with($host, sprintf('.%s', $rpId));
+    }
+
+    private function isValidDomainName(string $domain): bool
+    {
+        return (bool)preg_match(
+            '/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$/',
+            $domain
+        );
     }
 }
