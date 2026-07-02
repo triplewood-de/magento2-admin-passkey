@@ -22,6 +22,15 @@ class ChallengeManagerTest extends TestCase
         $this->assertInstanceOf(PublicKeyCredentialRequestOptions::class, $manager->getLoginOptions());
     }
 
+    public function testExistingGeneratedCodeCanConstructManagerWithTwoArguments(): void
+    {
+        $storage = [];
+        $manager = new ChallengeManager($this->createSession($storage), new Serializer());
+        $manager->setLoginOptions($this->requestOptions());
+
+        $this->assertInstanceOf(PublicKeyCredentialRequestOptions::class, $manager->getLoginOptions());
+    }
+
     public function testExpiredLoginOptionsAreClearedAndRejected(): void
     {
         $storage = [];

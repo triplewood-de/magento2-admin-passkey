@@ -20,7 +20,7 @@ class ChallengeManager
     public function __construct(
         private readonly Session $session,
         private readonly Serializer $serializer,
-        private readonly DateTime $dateTime
+        private readonly ?DateTime $dateTime = null
     ) {
     }
 
@@ -101,7 +101,7 @@ class ChallengeManager
             return null;
         }
 
-        if ((int)$this->dateTime->gmtTimestamp() - (int)$payload['created_at'] > self::CHALLENGE_TTL_SECONDS) {
+        if ($this->getCurrentTimestamp() - (int)$payload['created_at'] > self::CHALLENGE_TTL_SECONDS) {
             $this->session->unsetData($key);
 
             return null;
@@ -113,7 +113,7 @@ class ChallengeManager
     private function setOptions(string $key, string $optionsJson): void
     {
         $payload = json_encode([
-            'created_at' => (int)$this->dateTime->gmtTimestamp(),
+            'created_at' => $this->getCurrentTimestamp(),
             'options' => $optionsJson,
         ]);
         if (!is_string($payload)) {
@@ -121,5 +121,10 @@ class ChallengeManager
         }
 
         $this->session->setData($key, $payload);
+    }
+
+    private function getCurrentTimestamp(): int
+    {
+        return $this->dateTime === null ? time() : (int)$this->dateTime->gmtTimestamp();
     }
 }
