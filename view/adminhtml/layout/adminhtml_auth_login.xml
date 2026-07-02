@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Triplewood_AdminPasskey::css/admin-passkey.css"/>
+    </head>
+    <body>
+        <referenceContainer name="form.buttons">
+            <block class="Triplewood\AdminPasskey\Block\Adminhtml\Login\Button"
+                   name="triplewood.adminpasskey.login.button"
+                   template="Triplewood_AdminPasskey::login/button.phtml"
+                   after="adminhtml_auth_login_buttons"/>
+        </referenceContainer>
+    </body>
+</page>

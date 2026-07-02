@@ -1,0 +1,30 @@
+{
+    "triplewood_admin_passkey_credential": {
+        "column": {
+            "passkey_id": true,
+            "user_id": true,
+            "credential_id": true,
+            "credential_hash": true,
+            "label": true,
+            "public_key": true,
+            "sign_count": true,
+            "aaguid": true,
+            "transports": true,
+            "created_at": true,
+            "last_used_at": true,
+            "expires_at": true,
+            "revoked_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "TRIPLEWOOD_ADMIN_PASSKEY_CREDENTIAL_HASH": true,
+            "TRIPLEWOOD_ADMIN_PASSKEY_CREDENTIAL_USER_ID_ADMIN_USER_USER_ID": true,
+            "TRIPLEWOOD_ADMIN_PASSKEY_CREDENTIAL_CREDENTIAL_HASH": true
+        },
+        "index": {
+            "TRIPLEWOOD_ADMIN_PASSKEY_CREDENTIAL_USER_ID": true,
+            "TRIPLEWOOD_ADMIN_PASSKEY_CREDENTIAL_ACTIVE": true,
+            "TRIPLEWOOD_ADM_PASSKEY_CREDENTIAL_USR_ID_REVOKED_AT_EXPIRES_AT": true
+        }
+    }
+}

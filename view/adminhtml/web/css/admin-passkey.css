@@ -1,0 +1,22 @@
+.triplewood-admin-passkey-login {
+    margin-top: 1.2rem;
+}
+
+.triplewood-admin-passkey-login .action-secondary {
+    width: 100%;
+}
+
+.triplewood-admin-passkey .admin__field-control {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.triplewood-admin-passkey-password {
+    max-width: 18rem;
+}
+
+.triplewood-admin-passkey .data-grid td,
+.triplewood-admin-passkey-user-tab .data-grid td {
+    vertical-align: middle;
+}

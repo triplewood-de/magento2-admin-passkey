@@ -1,0 +1,19 @@
+<?php if ($block->isEnabled()): ?>
+    <div class="triplewood-admin-passkey-login">
+        <button type="button"
+                id="triplewood-admin-passkey-login"
+                class="action-login action-secondary">
+            <span><?= $block->escapeHtml(__('Login via Passkey')) ?></span>
+        </button>
+    </div>
+    <script type="text/x-magento-init">
+    {
+        "#triplewood-admin-passkey-login": {
+            "Triplewood_AdminPasskey/js/login": {
+                "optionsUrl": "<?= $block->escapeJs($block->getOptionsUrl()) ?>",
+                "verifyUrl": "<?= $block->escapeJs($block->getVerifyUrl()) ?>"
+            }
+        }
+    }
+    </script>
+<?php endif; ?>

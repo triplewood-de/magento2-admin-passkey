@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="triplewood_admin_passkey_credential" resource="default" engine="innodb"
+           comment="Triplewood Admin Passkey Credentials">
+        <column xsi:type="int" name="passkey_id" unsigned="true" nullable="false" identity="true"
+                comment="Passkey ID"/>
+        <column xsi:type="int" name="user_id" unsigned="true" nullable="false" identity="false"
+                comment="Admin User ID"/>
+        <column xsi:type="text" name="credential_id" nullable="false"
+                comment="Credential ID"/>
+        <column xsi:type="varchar" name="credential_hash" nullable="false" length="64"
+                comment="Credential ID SHA-256 Hash"/>
+        <column xsi:type="varchar" name="label" nullable="true" length="255" comment="Label"/>
+        <column xsi:type="mediumtext" name="public_key" nullable="false" comment="Public Key"/>
+        <column xsi:type="bigint" name="sign_count" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Sign Count"/>
+        <column xsi:type="varchar" name="aaguid" nullable="true" length="36" comment="AAGUID"/>
+        <column xsi:type="text" name="transports" nullable="true" comment="Transports"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="last_used_at" on_update="false" nullable="true"
+                comment="Last Used At"/>
+        <column xsi:type="timestamp" name="expires_at" on_update="false" nullable="true"
+                comment="Expires At"/>
+        <column xsi:type="timestamp" name="revoked_at" on_update="false" nullable="true"
+                comment="Revoked At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="passkey_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="TRIPLEWOOD_ADMIN_PASSKEY_CREDENTIAL_HASH">
+            <column name="credential_hash"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="TRIPLEWOOD_ADMIN_PASSKEY_CREDENTIAL_USER_ID_ADMIN_USER_USER_ID"
+                    table="triplewood_admin_passkey_credential" column="user_id" referenceTable="admin_user"
+                    referenceColumn="user_id" onDelete="CASCADE"/>
+        <index referenceId="TRIPLEWOOD_ADMIN_PASSKEY_CREDENTIAL_USER_ID" indexType="btree">
+            <column name="user_id"/>
+        </index>
+        <index referenceId="TRIPLEWOOD_ADMIN_PASSKEY_CREDENTIAL_ACTIVE" indexType="btree">
+            <column name="user_id"/>
+            <column name="revoked_at"/>
+            <column name="expires_at"/>
+        </index>
+    </table>
+</schema>
