@@ -37,6 +37,8 @@ class Register extends Action implements HttpPostActionInterface
         $options = $this->challengeManager->getRegistrationOptions();
         $credentialJson = (string)$this->getRequest()->getParam('credential');
         if ($options === null || $credentialJson === '') {
+            $this->challengeManager->clearRegistrationOptions();
+
             return $result->setData(['success' => false, 'message' => __('Could not save passkey.')]);
         }
 
@@ -51,6 +53,7 @@ class Register extends Action implements HttpPostActionInterface
 
             return $result->setData(['success' => true, 'passkeyId' => $credential->getPasskeyId()]);
         } catch (LocalizedException $exception) {
+            $this->challengeManager->clearRegistrationOptions();
             $this->logger->warning('Admin passkey registration failed.', ['exception' => $exception]);
 
             return $result->setData([
@@ -60,6 +63,7 @@ class Register extends Action implements HttpPostActionInterface
                     : $exception->getMessage(),
             ]);
         } catch (\Throwable $exception) {
+            $this->challengeManager->clearRegistrationOptions();
             $this->logger->error('Admin passkey registration failed.', ['exception' => $exception]);
 
             return $result->setData(['success' => false, 'message' => __('Could not save passkey.')]);

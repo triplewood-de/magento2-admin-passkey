@@ -44,6 +44,8 @@ class Remove extends Action implements HttpPostActionInterface
 
             return $result->setData(['success' => true]);
         } catch (\Throwable $exception) {
+            $this->challengeManager->clearRemovalOptions();
+
             return $result->setData(['success' => false, 'message' => __('Could not remove passkey.')]);
         }
     }
