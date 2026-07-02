@@ -13,6 +13,40 @@ define([
         window.alert(message);
     }
 
+    function messageFromError(error, fallbackMessage) {
+        if (error && error.responseJSON && error.responseJSON.message) {
+            return error.responseJSON.message;
+        }
+
+        if (error && typeof error.message === 'string' && error.message.trim()) {
+            return error.message;
+        }
+
+        if (typeof error === 'string' && error.trim()) {
+            return error;
+        }
+
+        return fallbackMessage;
+    }
+
+    function isDuplicateCredentialError(error) {
+        var name = error && typeof error.name === 'string' ? error.name : '';
+        var message = error && typeof error.message === 'string' ? error.message.toLowerCase() : '';
+
+        return name === 'InvalidStateError' ||
+            message.indexOf('unknown transient reason') !== -1 ||
+            message.indexOf('already registered') !== -1 ||
+            message.indexOf('excludecredentials') !== -1;
+    }
+
+    function registrationErrorMessage(error) {
+        if (isDuplicateCredentialError(error)) {
+            return $t('This authenticator may already have a passkey for this admin account. Use a different device or security key, or remove the existing passkey first.');
+        }
+
+        return messageFromError(error, $t('Could not add passkey.'));
+    }
+
     function post(url, data) {
         return Promise.resolve($.ajax({
             url: url,
@@ -52,7 +86,7 @@ define([
 
                 window.location.reload();
             }).catch(function (error) {
-                notify(error.message);
+                notify(registrationErrorMessage(error));
             });
         });
 
@@ -70,7 +104,7 @@ define([
 
                 window.location.reload();
             }).catch(function (error) {
-                notify(error.message);
+                notify(messageFromError(error, $t('Could not remove passkey.')));
             });
         });
 
@@ -97,7 +131,7 @@ define([
 
                 window.location.reload();
             }).catch(function (error) {
-                notify(error.message);
+                notify(messageFromError(error, $t('Could not confirm passkey removal.')));
             });
         });
     };
