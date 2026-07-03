@@ -5,7 +5,7 @@
     "license": "proprietary",
     "require": {
         "php": "~8.2.0||~8.3.0||~8.4.0",
-        "magento/framework": "^100.0",
+        "magento/framework": "^103.0",
         "web-auth/webauthn-lib": "^5.3"
     },
     "autoload": {
