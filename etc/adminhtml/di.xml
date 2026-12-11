@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Backend\App\AbstractAction">
+        <plugin name="triplewood_admin_passkey_open_login"
+                type="Triplewood\AdminPasskey\Plugin\OpenLoginActions"
+                sortOrder="90"/>
+    </type>
+    <type name="Magento\User\Block\User\Edit\Tabs">
+        <plugin name="triplewood_admin_passkey_user_tabs"
+                type="Triplewood\AdminPasskey\Plugin\AdminUserTabs"
+                sortOrder="10"/>
+    </type>
+</config>

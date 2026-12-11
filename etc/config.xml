@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <triplewood>
+            <admin_passkey>
+                <enabled>1</enabled>
+                <force_setup>0</force_setup>
+                <login_satisfies_2fa>1</login_satisfies_2fa>
+                <disallow_password_login_with_passkey>0</disallow_password_login_with_passkey>
+                <max_validity_time>365</max_validity_time>
+                <max_validity_unit>days</max_validity_unit>
+                <validity_basis>last_used_at</validity_basis>
+                <rp_id/>
+            </admin_passkey>
+        </triplewood>
+    </default>
+</config>

@@ -1,0 +1,34 @@
+<div class="triplewood-admin-passkey-user-tab">
+    <?php $passkeys = $block->getPasskeys(); ?>
+    <?php if ($passkeys === []): ?>
+        <p><?= $block->escapeHtml(__('No active passkeys.')) ?></p>
+    <?php else: ?>
+        <table class="data-grid">
+            <thead>
+            <tr>
+                <th class="data-grid-th"><?= $block->escapeHtml(__('Label')) ?></th>
+                <th class="data-grid-th"><?= $block->escapeHtml(__('Created')) ?></th>
+                <th class="data-grid-th"><?= $block->escapeHtml(__('Last Used')) ?></th>
+                <th class="data-grid-th"><?= $block->escapeHtml(__('Actions')) ?></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($passkeys as $credential): ?>
+                <tr>
+                    <td><?= $block->escapeHtml($block->getDisplayLabel($credential)) ?></td>
+                    <td><?= $block->escapeHtml((string)$credential->getCreatedAt()) ?></td>
+                    <td><?= $block->escapeHtml((string)($credential->getLastUsedAt() ?: __('Never'))) ?></td>
+                    <td>
+                        <form method="post" action="<?= $block->escapeUrl($block->getRevokeUrl($credential)) ?>">
+                            <input name="form_key" type="hidden" value="<?= $block->escapeHtmlAttr($block->getFormKey()) ?>"/>
+                            <button type="submit" class="action-default">
+                                <span><?= $block->escapeHtml(__('Revoke')) ?></span>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+</div>

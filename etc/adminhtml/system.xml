@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="triplewood" translate="label" sortOrder="250">
+            <label>TripleWood</label>
+        </tab>
+        <section id="triplewood_admin_passkey" translate="label" type="text" sortOrder="10" showInDefault="1">
+            <label>Admin Passkey</label>
+            <tab>triplewood</tab>
+            <resource>Triplewood_AdminPasskey::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1">
+                <label>General</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <config_path>triplewood/admin_passkey/enabled</config_path>
+                </field>
+                <field id="force_setup" translate="label" type="select" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Force Passkey Setup</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <config_path>triplewood/admin_passkey/force_setup</config_path>
+                </field>
+                <field id="login_satisfies_2fa" translate="label" type="select" sortOrder="30" showInDefault="1"
+                       canRestore="1">
+                    <label>Passkey Login Satisfies 2FA</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <config_path>triplewood/admin_passkey/login_satisfies_2fa</config_path>
+                </field>
+                <field id="disallow_password_login_with_passkey" translate="label" type="select" sortOrder="40"
+                       showInDefault="1" canRestore="1">
+                    <label>Disallow Password Login When Passkey Exists</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <config_path>triplewood/admin_passkey/disallow_password_login_with_passkey</config_path>
+                </field>
+                <field id="rp_id" translate="label" type="text" sortOrder="50" showInDefault="1" canRestore="1">
+                    <label>Relying Party ID</label>
+                    <config_path>triplewood/admin_passkey/rp_id</config_path>
+                </field>
+            </group>
+            <group id="validity" translate="label" type="text" sortOrder="20" showInDefault="1">
+                <label>Validity</label>
+                <field id="max_validity_time" translate="label" type="text" sortOrder="10" showInDefault="1"
+                       canRestore="1">
+                    <label>Max Validity Time</label>
+                    <validate>validate-zero-or-greater validate-digits</validate>
+                    <config_path>triplewood/admin_passkey/max_validity_time</config_path>
+                </field>
+                <field id="max_validity_unit" translate="label" type="select" sortOrder="20" showInDefault="1"
+                       canRestore="1">
+                    <label>Max Validity Unit</label>
+                    <source_model>Triplewood\AdminPasskey\Model\Config\Source\ValidityUnit</source_model>
+                    <config_path>triplewood/admin_passkey/max_validity_unit</config_path>
+                </field>
+                <field id="validity_basis" translate="label" type="select" sortOrder="30" showInDefault="1"
+                       canRestore="1">
+                    <label>Validity Basis</label>
+                    <source_model>Triplewood\AdminPasskey\Model\Config\Source\ValidityBasis</source_model>
+                    <config_path>triplewood/admin_passkey/validity_basis</config_path>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

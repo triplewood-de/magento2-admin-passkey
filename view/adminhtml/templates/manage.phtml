@@ -1,0 +1,80 @@
+<div class="triplewood-admin-passkey" data-role="admin-passkey-manage">
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $block->escapeHtml(__('Passkeys')) ?></span>
+        </div>
+        <div class="admin__page-section-content">
+            <div class="admin__field">
+                <label class="admin__field-label" for="triplewood-admin-passkey-label">
+                    <span><?= $block->escapeHtml(__('Label')) ?></span>
+                </label>
+                <div class="admin__field-control">
+                    <input id="triplewood-admin-passkey-label"
+                           class="admin__control-text"
+                           type="text"
+                           value="<?= $block->escapeHtmlAttr(__('Name your passkey')) ?>"/>
+                    <button type="button"
+                            class="action-default scalable"
+                            data-role="register-passkey">
+                        <span><?= $block->escapeHtml(__('Add Passkey')) ?></span>
+                    </button>
+                </div>
+            </div>
+
+            <?php $passkeys = $block->getPasskeys(); ?>
+            <?php if ($passkeys === []): ?>
+                <p><?= $block->escapeHtml(__('No active passkeys.')) ?></p>
+            <?php else: ?>
+                <table class="data-grid">
+                    <thead>
+                    <tr>
+                        <th class="data-grid-th"><?= $block->escapeHtml(__('Label')) ?></th>
+                        <th class="data-grid-th"><?= $block->escapeHtml(__('Created')) ?></th>
+                        <th class="data-grid-th"><?= $block->escapeHtml(__('Last Used')) ?></th>
+                        <th class="data-grid-th"><?= $block->escapeHtml(__('Actions')) ?></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($passkeys as $credential): ?>
+                        <tr>
+                            <td><?= $block->escapeHtml($block->getDisplayLabel($credential)) ?></td>
+                            <td><?= $block->escapeHtml((string)$credential->getCreatedAt()) ?></td>
+                            <td><?= $block->escapeHtml((string)($credential->getLastUsedAt() ?: __('Never'))) ?></td>
+                            <td>
+                                <input class="admin__control-text triplewood-admin-passkey-password"
+                                       type="password"
+                                       autocomplete="current-password"
+                                       placeholder="<?= $block->escapeHtmlAttr(__('Current password')) ?>"/>
+                                <button type="button"
+                                        class="action-default"
+                                        data-role="remove-passkey"
+                                        data-passkey-id="<?= (int)$credential->getPasskeyId() ?>">
+                                    <span><?= $block->escapeHtml(__('Remove')) ?></span>
+                                </button>
+                                <button type="button"
+                                        class="action-default"
+                                        data-role="remove-passkey-with-passkey"
+                                        data-passkey-id="<?= (int)$credential->getPasskeyId() ?>">
+                                    <span><?= $block->escapeHtml(__('Use Passkey')) ?></span>
+                                </button>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>
+<script type="text/x-magento-init">
+{
+    "[data-role=admin-passkey-manage]": {
+        "Triplewood_AdminPasskey/js/manage": {
+            "registerOptionsUrl": "<?= $block->escapeJs($block->getRegisterOptionsUrl()) ?>",
+            "registerUrl": "<?= $block->escapeJs($block->getRegisterUrl()) ?>",
+            "removeOptionsUrl": "<?= $block->escapeJs($block->getRemoveOptionsUrl()) ?>",
+            "removeUrl": "<?= $block->escapeJs($block->getRemoveUrl()) ?>"
+        }
+    }
+}
+</script>
